@@ -102,7 +102,7 @@ ${rest.length ? `<div class="gallery" role="region" tabindex="0" aria-label="Ф�
 </div></section>
 </main>
 <footer><div class="wrap"><p>Продавець: ${t(c.seller.name)}</p><p>Контакти: ${contacts}</p><p><a href="/privacy">Політика конфіденційності</a></p></div></footer>
-<div class="bar" id="buy-bar"><span class="price">${price}</span><a class="btn" href="#order">${t(c.cta)}</a></div>`,
+<div class="bar off" id="buy-bar"><span class="price">${price}</span><a class="btn" href="#order">${t(c.cta)}</a></div>`,
 });
 
 const privacy = page({
