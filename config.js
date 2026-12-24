@@ -4,7 +4,7 @@
 
 export default {
   // Адреса сайту без "/" в кінці, напр. "https://my-site.pages.dev". Потрібна для прев'ю посилання.
-  siteUrl: "",
+  siteUrl: "https://landing-test.2015denisik.workers.dev",
 
   // ID пікселя Meta (лише цифри). Порожньо = піксель вимкнено.
   metaPixelId: "",
