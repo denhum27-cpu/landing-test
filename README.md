@@ -17,8 +17,16 @@
    - Deploy command: `npx wrangler deploy`
 3. Після першого деплою: проєкт → Settings → Variables and Secrets. Додай з типом **Secret**
    `TELEGRAM_BOT_TOKEN` і `TELEGRAM_CHAT_ID`, збережи й задеплой.
+   Саме в налаштуваннях Worker, а не в Settings → Build: змінні збірки сайт не бачить.
 4. Надішли тестову заявку із сайту `*.workers.dev`.
 5. Впиши адресу сайту в `siteUrl`, а ID пікселя в `metaPixelId`.
+
+### Заявка не приходить
+Cloudflare → `landing-test` → Observability (Logs), надішли тестову заявку й подивись на помилку:
+- `Не задано в Cloudflare: …`: додай названий секрет (крок 3).
+- `Telegram 401` або `404`: неправильний токен бота.
+- `Telegram 400: … chat not found`: неправильний `TELEGRAM_CHAT_ID` або не натиснуто Start у боті.
+- `Telegram 403`: бота заблоковано або видалено з групи.
 
 ## Meta Pixel
 `PageView` спрацьовує при відкритті, `Lead` лише після доставки заявки в Telegram.

@@ -52,3 +52,9 @@ test("збій Telegram = помилка, а не «Дякуємо»", async () 
   assert.equal((await send(good, { tg: { ok: false } })).status, 502);
   assert.equal((await send(good, { tg: new Error("network") })).status, 502);
 });
+test("пробіли навколо chat_id не заважають, порожній секрет = помилка", async () => {
+  const { status, calls } = await send(good, { vars: { TELEGRAM_BOT_TOKEN: " test\n", TELEGRAM_CHAT_ID: " 1\n" } });
+  assert.equal(status, 200);
+  assert.equal(calls[0].chat_id, "1");
+  assert.equal((await send(good, { vars: { ...env, TELEGRAM_CHAT_ID: " " } })).status, 500);
+});

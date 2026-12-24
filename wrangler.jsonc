@@ -5,5 +5,7 @@
   "compatibility_date": "2026-09-01",
   "build": { "command": "npm run build" },
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // Без цього кожен деплой стирає змінні типу Text, додані в панелі Cloudflare.
+  "keep_vars": true,
   "observability": { "enabled": true }
 }

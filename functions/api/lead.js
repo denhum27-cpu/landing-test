@@ -28,8 +28,12 @@ export async function onRequestPost({ request, env }) {
   if (name.length < 2) return reply(400, { ok: false, error: "name" });
   if (!phone) return reply(400, { ok: false, error: "phone" });
 
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
-    console.error("Не задано TELEGRAM_BOT_TOKEN або TELEGRAM_CHAT_ID");
+  // trim: при копіюванні в Cloudflare легко захопити пробіл або перенос рядка.
+  const token = String(env.TELEGRAM_BOT_TOKEN ?? "").trim();
+  const chatId = String(env.TELEGRAM_CHAT_ID ?? "").trim();
+  if (!token || !chatId) {
+    const missing = [!token && "TELEGRAM_BOT_TOKEN", !chatId && "TELEGRAM_CHAT_ID"].filter(Boolean);
+    console.error("Не задано в Cloudflare:", missing.join(", "));
     return reply(500, { ok: false, error: "setup" });
   }
 
@@ -46,18 +50,18 @@ export async function onRequestPost({ request, env }) {
   ];
 
   try {
-    const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        chat_id: env.TELEGRAM_CHAT_ID,
+        chat_id: chatId,
         text: lines.join("\n"),
         link_preview_options: { is_disabled: true },
       }),
       signal: AbortSignal.timeout(8000),
     });
     const result = await res.json();
-    if (!result.ok) throw new Error(`Telegram ${res.status}`);
+    if (!result.ok) throw new Error(`Telegram ${res.status}: ${clean(result.description, 200)}`);
   } catch (e) {
     console.error("Заявку не доставлено:", e.name, safeReason(e)); // без даних клієнта і токена
     return reply(502, { ok: false, error: "delivery" });
@@ -65,4 +69,4 @@ export async function onRequestPost({ request, env }) {
   return reply(200, { ok: true });
 }
 
-const safeReason = (e) => (/^Telegram \d+$/.test(e.message) ? e.message : "");
+const safeReason = (e) => (/^Telegram \d+: /.test(e.message) ? e.message : "");
