@@ -7,7 +7,7 @@ export default {
   siteUrl: "https://landing-test.2015denisik.workers.dev",
 
   // ID пікселя Meta (лише цифри). Порожньо = піксель вимкнено.
-  metaPixelId: "",
+  metaPixelId: "1215278244361961",
 
   product: {
     name: "USB-плед з підігрівом",
