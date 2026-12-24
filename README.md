@@ -8,16 +8,16 @@
     npm run build   # збирає dist/ і показує, що ще треба уточнити
     npm test
 
-## Запуск на Cloudflare Pages
-1. Telegram: створи бота в @BotFather, збережи токен. Напиши боту будь-що, потім відкрий у браузері
-   `https://api.telegram.org/bot<ТОКЕН>/getUpdates` і знайди `chat.id`.
-2. Cloudflare → Workers & Pages → створи проєкт **Pages** (не Worker) і під'єднай цей репозиторій.
+## Запуск на Cloudflare
+1. Telegram: створи бота в @BotFather, збережи токен, натисни Start у своєму боті. `chat.id` видно за адресою
+   `https://api.telegram.org/bot<ТОКЕН>/getUpdates`.
+2. Cloudflare → Workers & Pages → Create application → From Git repository → GitHub → `landing-test`.
+   - Назва проєкту: `landing-test` (як `name` у `wrangler.jsonc`)
    - Build command: `npm run build`
-   - Build output directory: `dist`
-3. У налаштуваннях проєкту, розділ Variables and Secrets, додай як **Secret**:
-   - `TELEGRAM_BOT_TOKEN`
-   - `TELEGRAM_CHAT_ID`
-4. Запусти деплой ще раз (секрети діють лише для нових деплоїв) і надішли тестову заявку.
+   - Deploy command: `npx wrangler deploy`
+3. Після першого деплою: проєкт → Settings → Variables and Secrets. Додай з типом **Secret**
+   `TELEGRAM_BOT_TOKEN` і `TELEGRAM_CHAT_ID`, збережи й задеплой.
+4. Надішли тестову заявку із сайту `*.workers.dev`.
 5. Впиши адресу сайту в `siteUrl`, а ID пікселя в `metaPixelId`.
 
 ## Meta Pixel

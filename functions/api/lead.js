@@ -1,4 +1,4 @@
-// Cloudflare Pages Function: POST /api/lead -> повідомлення в Telegram.
+// Обробник заявок: POST /api/lead -> повідомлення в Telegram.
 // Секрети TELEGRAM_BOT_TOKEN і TELEGRAM_CHAT_ID задаються в налаштуваннях Cloudflare.
 import config from "../../config.js";
 import { normalizePhone } from "../../shared/phone.js";
